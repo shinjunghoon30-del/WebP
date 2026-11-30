@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Winter Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #5485b5;
+      --dark: #233c58;
+      --light: #eaf4fc;
+      --white: #ffffff;
+      --text: #354b63;
+      --muted: #8196aa;
+      --glass: rgba(255,255,255,0.72);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #edf6ff, #dcecf9, #f8fbff);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 눈 내리는 효과 */
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: white;
+      opacity: 0.8;
+      animation: snowfall linear infinite;
+      text-shadow: 0 0 5px #a9cce9;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10px) translateX(0);
+      }
+      100% {
+        transform: translateY(110vh) translateX(40px);
+      }
+    }
+
+    /* 네비게이션 */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 18px 8%;
+      background: rgba(244, 250, 255, 0.82);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255,255,255,0.8);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 25px;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* 공통 */
+    section {
+      padding: 110px 8%;
+      scroll-margin-top: 70px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      color: var(--dark);
+      font-size: 35px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    /* 메인 */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      position: relative;
+    }
+
+    .hero {
+      max-width: 1100px;
+      width: 100%;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 9px 17px;
+      background: rgba(255,255,255,.8);
+      border: 1px solid white;
+      border-radius: 30px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.25;
+      color: var(--dark);
+      font-weight: 800;
+      letter-spacing: -3px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      margin-top: 25px;
+      line-height: 2;
+      font-size: 15px;
+      color: #70869c;
+      max-width: 530px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      margin-top: 35px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 25px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 8px 20px rgba(84,133,181,.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      background: var(--dark);
+    }
+
+    .btn-outline {
+      border: 1px solid #a9c5df;
+      color: var(--dark);
+      background: white;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-4px);
+      background: var(--light);
+    }
+
+    /* 프로필 사진 */
+    .profile-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .profile-circle {
+      width: 300px;
+      height: 350px;
+      border-radius: 150px 150px 110px 110px;
+      background: linear-gradient(145deg, #d8ebfa, #ffffff);
+      border: 8px solid rgba(255,255,255,.8);
+      box-shadow: 0 20px 50px rgba(74,117,157,.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-placeholder {
+      text-align: center;
+      color: var(--blue);
+    }
+
+    .profile-placeholder div {
+      font-size: 65px;
+      margin-bottom: 10px;
+    }
+
+    .profile-placeholder p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .floating {
+      position: absolute;
+      background: white;
+      padding: 13px 18px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(58,103,144,.13);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .float-one {
+      top: 45px;
+      right: -10px;
+    }
+
+    .float-two {
+      bottom: 45px;
+      left: -15px;
+    }
+
+    /* ABOUT */
+    #about {
+      background: rgba(255,255,255,.48);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .about-card {
+      background: var(--glass);
+      border: 1px solid white;
+      padding: 30px 25px;
+      border-radius: 22px;
+      transition: .3s;
+      box-shadow: 0 10px 30px rgba(82,122,160,.06);
+    }
+
+    .about-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card-icon {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .about-card h3 {
+      font-size: 17px;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .skill-card {
+      background: var(--glass);
+      border: 1px solid white;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(82,122,160,.06);
+    }
+
+    .skill-card h3 {
+      color: var(--dark);
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 8px 14px;
+      border-radius: 30px;
+      background: #e7f2fc;
+      color: #527da5;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* PROJECTS */
+    #projects {
+      background: rgba(255,255,255,.48);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid #edf4fa;
+      transition: .3s;
+      box-shadow: 0 10px 30px rgba(82,122,160,.07);
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .project-cover {
+      height: 170px;
+      background: linear-gradient(135deg, #bcd8f1, #edf6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 55px;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content h3 {
+      font-size: 18px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* HOBBY */
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .hobby-card {
+      padding: 35px;
+      border-radius: 25px;
+      background: linear-gradient(140deg, white, #e5f2fc);
+      border: 1px solid white;
+      box-shadow: 0 12px 35px rgba(82,122,160,.08);
+      transition: .3s;
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .hobby-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hobby-card h3 {
+      font-size: 21px;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .hobby-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* CONTACT */
+    #contact {
+      text-align: center;
+      background: linear-gradient(135deg, #d9eafa, #edf6ff);
+    }
+
+    .contact-box {
+      max-width: 650px;
+      margin: auto;
+      padding: 45px 30px;
+      background: rgba(255,255,255,.7);
+      border-radius: 25px;
+      border: 1px solid white;
+    }
+
+    .contact-box h2 {
+      color: var(--dark);
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      font-size: 11px;
+      color: #8ca1b5;
+      background: #f7fbff;
+    }
+
+    /* 반응형 */
+    @media(max-width: 800px) {
+      header {
+        padding: 16px 6%;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: rgba(245,250,255,.97);
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 45px;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .profile-circle {
+        width: 240px;
+        height: 280px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid,
+      .project-grid,
+      .hobby-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 85px 6%;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="snow"></div>
+
+  <!-- 네비게이션 -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">MY<span>.</span>PORTFOLIO</a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#hobby">HOBBY</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+
+      <div class="hero-text">
+        <span class="hero-tag">❄ WELCOME TO MY WINTER WORLD</span>
+
+        <h1>
+          Hello,<br>
+          I'm <span>정훈.</span>
+        </h1>
+
+        <p>
+          안녕하세요! 저만의 가능성을 만들어가는 개발자입니다.<br>
+          알고리즘과 웹프로그래밍을 중심으로 새로운 기술을 배우고
+          창의적인 아이디어를 웹으로 구현하는 것을 좋아합니다.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="btn btn-primary">ABOUT ME →</a>
+          <a href="#projects" class="btn btn-outline">MY PROJECTS</a>
+        </div>
+      </div>
+
+      <div class="profile-wrap">
+        <div class="profile-circle">
+          <!-- 본인 사진 URL 입력 -->
+          <div class="profile-placeholder" id="profilePlaceholder">
+            <div>❄</div>
+            <p>YOUR PHOTO HERE</p>
+          </div>
+          <img
+            id="profileImage"
+            src="YOUR_IMAGE_URL"
+            alt="프로필 사진"
+            style="display:none;"
+            onload="this.style.display='block'; document.getElementById('profilePlaceholder').style.display='none';"
+            onerror="this.style.display='none';"
+          >
+        </div>
+
+        <div class="floating float-one">💻 Algorithm</div>
+        <div class="floating float-two">❄ Web Developer</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">01 / ABOUT ME</div>
+      <h2 class="section-title">저를 소개합니다.</h2>
+      <p class="section-desc">
+        끊임없이 배우고 도전하며 성장하는 사람입니다.
+        관심 있는 분야를 깊이 탐구하고 직접 만들어보는 과정을 중요하게 생각합니다.
+      </p>
+
+      <div class="about-grid">
+
+        <div class="about-card">
+          <div class="card-icon">🎓</div>
+          <h3>My Major</h3>
+          <p>
+            알고리즘과 웹프로그래밍에 관심이 많습니다.
+            문제를 논리적으로 해결하고 웹 기술을 활용해
+            다양한 아이디어를 구현하는 것을 배우고 있습니다.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="card-icon">💡</div>
+          <h3>My Personality</h3>
+          <p>
+            새로운 것을 배우는 것을 좋아하며,
+            궁금한 점은 직접 찾아보고 해결하려고 노력합니다.
+            꾸준히 경험을 쌓으며 성장하고 있습니다.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="card-icon">🚀</div>
+          <h3>My Goal</h3>
+          <p>
+            다양한 프로그래밍 기술을 익히고
+            실용적이면서도 사용자에게 편리한
+            웹 서비스를 만드는 것이 목표입니다.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">02 / MY SKILLS</div>
+      <h2 class="section-title">My Technical Skills</h2>
+      <p class="section-desc">
+        전공 분야를 중심으로 배우고 있는 기술입니다.
+      </p>
+
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <h3>🧠 Algorithm</h3>
+          <p>
+            효율적인 문제 해결을 위한 알고리즘과
+            자료구조의 원리를 학습하고 있습니다.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">BFS</span>
+            <span class="tag">DFS</span>
+            <span class="tag">Dijkstra</span>
+            <span class="tag">Dynamic Programming</span>
+            <span class="tag">Data Structure</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>🌐 Web Programming</h3>
+          <p>
+            웹 페이지의 구조와 디자인을 구성하고
+            사용자와 상호작용하는 웹 서비스를 개발합니다.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive Web</span>
+            <span class="tag">Google Apps Script</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>☕ Programming</h3>
+          <p>
+            다양한 프로그래밍 언어를 통해
+            컴퓨터의 동작 원리와 객체지향 프로그래밍을 학습합니다.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">C / C++</span>
+            <span class="tag">OOP</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>🎨 Creative Thinking</h3>
+          <p>
+            새로운 아이디어를 구상하고
+            사용자 관점에서 편리한 화면과 기능을 고민합니다.
+          </p>
+          <div class="tags">
+            <span class="tag">Problem Solving</span>
+            <span class="tag">UI Design</span>
+            <span class="tag">Creative Ideas</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">03 / PROJECTS</div>
+      <h2 class="section-title">My Projects</h2>
+      <p class="section-desc">
+        학습한 기술을 활용하여 만들어가는 프로젝트 공간입니다.
+      </p>
+
+      <div class="project-grid">
+
+        <div class="project-card">
+          <div class="project-cover">🧠</div>
+          <div class="project-content">
+            <h3>Algorithm Study</h3>
+            <p>
+              Python을 활용한 알고리즘 학습 프로젝트입니다.
+              BFS, DFS, 최단 경로 탐색 등 다양한 문제 해결 과정을
+              정리하고 구현합니다.
+            </p>
+            <div class="tags" style="margin-top:18px;">
+              <span class="tag">Python</span>
+              <span class="tag">Algorithm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-cover">🌐</div>
+          <div class="project-content">
+            <h3>Web Portfolio</h3>
+            <p>
+              HTML, CSS, JavaScript를 활용한
+              개인 포트폴리오 웹사이트입니다.
+              반응형 화면과 사용자 중심의 디자인을 구현합니다.
+            </p>
+            <div class="tags" style="margin-top:18px;">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBY -->
+  <section id="hobby">
+    <div class="container">
+      <div class="section-label">04 / MY HOBBIES</div>
+      <h2 class="section-title">Things I Love</h2>
+      <p class="section-desc">
+        공부뿐만 아니라 일상 속에서 즐거움을 찾는 것도 중요합니다.
+      </p>
+
+      <div class="hobby-grid">
+
+        <div class="hobby-card">
+          <div class="hobby-icon">🎮</div>
+          <h3>Gaming</h3>
+          <p>
+            게임을 즐기며 새로운 세계와 다양한 콘텐츠를 경험합니다.
+            게임 속 전략과 문제를 해결하는 과정에서도
+            재미와 영감을 얻습니다.
+          </p>
+          <div class="tags" style="margin-top:20px;">
+            <span class="tag">Game</span>
+            <span class="tag">Strategy</span>
+            <span class="tag">Entertainment</span>
+          </div>
+        </div>
+
+        <div class="hobby-card">
+          <div class="hobby-icon">🍳</div>
+          <h3>Cooking</h3>
+          <p>
+            직접 재료를 준비하고 다양한 음식을 만들어보는 것을 좋아합니다.
+            새로운 레시피에 도전하고 나만의 요리를 완성하는
+            과정에서 즐거움을 느낍니다.
+          </p>
+          <div class="tags" style="margin-top:20px;">
+            <span class="tag">Cooking</span>
+            <span class="tag">Recipe</span>
+            <span class="tag">Food</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">05 / CONTACT</div>
+
+      <div class="contact-box">
+        <h2>Let's Connect! ❄</h2>
+        <p>
+          저의 포트폴리오를 방문해 주셔서 감사합니다.<br>
+          새로운 도전과 배움을 통해 계속 성장하겠습니다.
+        </p>
+
+        <!-- 본인의 GitHub 주소로 변경 -->
+        <a href="https://github.com/" target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary">
+          GitHub 방문하기 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 MY WINTER PORTFOLIO. All Rights Reserved.
+    <br><br>
+    Made with ❄ and Passion.
+  </footer>
+
+  <script>
+    // 모바일 메뉴
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // 눈 내리는 효과
+    const snowContainer = document.getElementById('snow');
+
+    for (let i = 0; i < 65; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snowflake';
+      snow.textContent = '❄';
+
+      snow.style.left = Math.random() * 100 + '%';
+      snow.style.fontSize = (Math.random() * 10 + 7) + 'px';
+      snow.style.animationDuration = (Math.random() * 10 + 7) + 's';
+      snow.style.animationDelay = (Math.random() * 10) + 's';
+      snow.style.opacity = Math.random() * 0.6 + 0.2;
+
+      snowContainer.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>
